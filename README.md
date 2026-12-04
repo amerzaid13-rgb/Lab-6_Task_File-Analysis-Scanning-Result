@@ -1,5 +1,3 @@
-# Universiti Kuala Lumpur
-## VULNERABILITY ANALYSIS (IKB21004 & IKB21403)
 ### Task: File Analysis – Scanning Result
 
 ---
@@ -8,12 +6,18 @@
 * **Base64 Encoded String:** `U1VDVEYyMDIzaGFpX2lzX2Nvb2x9`
 * **Decoded Flag:** `SUCTF2023{ai_is_cool}`[cite: 2]
 
+![Base64 Decoding Result](./Picture1.png)
+![Wireshark Packet Capture Analysis](./Picture2.png)
+
 ---
 
 ### Question 2: Analyse `packet2.pcap` and find the flag
 * **FTP Command:** `RETR global_thermonuclear_war.gamerules.txt`[cite: 2]
 * **Extracted Link:** `https://tinyurl.com/yr5zprz4`[cite: 2]
 * **Document Target:** Google Docs document (`Club Tux`) containing cipher/symbol characters.[cite: 2]
+
+![Wireshark FTP Stream Analysis](./Picture3.png)
+![Google Docs Cipher Document](./Picture4.png)
 
 ---
 
@@ -47,6 +51,10 @@
 * **Image 1 (`ttl=64`):** Linux[cite: 2]
 * **Image 2 (`Time to live: 255`):** Cisco IOS[cite: 2]
 * **Image 3 (`ttl=128`):** Microsoft Windows[cite: 2]
+
+![Linux TTL Output](./Picture5.png)
+![Cisco IOS TTL Packet Detail](./Picture6.png)
+![Windows TTL Output](./Picture8.jpg)
 
 ---
 
