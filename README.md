@@ -1,8 +1,8 @@
 
 # 🔍 Lab 6: Network & Port Scanning (Lab A & Lab B)
 
-**Student Name:** Zed  
-**Student ID:** [Your ID]  
+**Student Name:** MUHAMMAD AMER ZAID BIN OMAR  
+**Student ID:** 52215125040
 **Course / Class:** Vulnerability Analysis (IKB21004 / IKB21403)  
 **Week:** Week 7 — Chapter 4: Scanning
 
@@ -23,7 +23,7 @@ The objective of this lab is to perform active network and port scanning against
    mkdir -p lab/http-server && cd lab/http-server
    ```
    * **Evidence:**  
-     ![Lab A Setup](lab A ss1.png)
+     ![Lab A Setup](lab%20A%20ss1.png)
 
 2. Created a custom `index.html` file and started a Python HTTP server on port `8000`:
    ```bash
@@ -38,7 +38,7 @@ Executed a targeted port scan against port `8000` on localhost:
 nmap -p 8000 localhost
 ```
 * **Evidence:**  
-  ![Nmap Baseline Scan](lab A ss2.png)
+  ![Nmap Baseline Scan](lab%20A%20ss2.png)
 * **Observation:** Initially, port `8000` showed as `closed` because the server command was not actively serving when the scan ran. Once the Python server was bound correctly, the port state shifted to `open`.
 
 ### Step 3: Advanced Scan Flag Comparisons (`-sV`, `-v`, `-sT`)
@@ -56,14 +56,14 @@ Tested and compared various Nmap features:
    ```bash
    nmap -v -p 8000 localhost
    ```
-   * **Evidence:** ![Nmap Verbose Scan](lab A ss4.png)
+   * **Evidence:** ![Nmap Verbose Scan](lab%20A%20ss4.png)
    * **Analysis:** Displays real-time discovery phases, latency timings, and raw packet send/receive statistics (`Raw packets sent: 1 | Rcvd: 2`).
 
 3. **TCP Connect Scan (`-sT`):**
    ```bash
    nmap -sT -p 8000 localhost
    ```
-   * **Evidence:** ![Nmap TCP Connect Scan](lab A ss5.png)
+   * **Evidence:** ![Nmap TCP Connect Scan](lab%20A%20ss5.png)
    * **Analysis:** Completes the full three-way handshake (`SYN` $\rightarrow$ `SYN/ACK` $\rightarrow$ `ACK`). Does not require root privileges, but is noisier and generates full connection logs on the target system.
 
 ---
@@ -76,14 +76,14 @@ Tested and compared various Nmap features:
    ```bash
    sudo msfconsole
    ```
-   * **Evidence:** ![Metasploit Startup](Lab B ss1.png)
+   * **Evidence:** ![Metasploit Startup](Lab%20B%20ss1.png)
 
 2. Searched for port scanning modules and selected `auxiliary/scanner/portscan/syn`:
    ```text
    msf6 > search portscan
    msf6 > use auxiliary/scanner/portscan/syn
    ```
-   * **Evidence:** ![Metasploit Module Selection](Lab B ss2.png)
+   * **Evidence:** ![Metasploit Module Selection](Lab%20B%20ss2.png)
 
 3. Configured options (`RHOSTS`, `PORTS`, `THREADS`, and `INTERFACE lo` for localhost) and executed the scan:
    ```text
@@ -94,7 +94,7 @@ Tested and compared various Nmap features:
    msf6 auxiliary(scanner/portscan/syn) > run
    ```
    * **Evidence (Initial Error & Successful Run):**  
-     ![Metasploit Permission Error](Lab B ss3.png)  
+     ![Metasploit Permission Error](Lab%20B%20ss3.png)  
      ![Metasploit Successful Run](image_9e0367.png)
 
 ### Step 2: Comparison — Nmap vs. Metasploit Port Scanning
