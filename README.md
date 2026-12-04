@@ -1,3 +1,120 @@
+
+# 🔍 Lab 6: Network & Port Scanning (Lab A & Lab B)
+
+**Student Name:** Zed  
+**Student ID:** [Your ID]  
+**Course / Class:** Vulnerability Analysis (IKB21004 / IKB21403)  
+**Week:** Week 7 — Chapter 4: Scanning
+
+---
+
+## 📋 Objective
+
+The objective of this lab is to perform active network and port scanning against a local HTTP service using **Nmap** (Lab A) and **Metasploit Framework** (Lab B), compare their scan behaviors and outputs, and interpret the exposed network endpoints.
+
+---
+
+## 🛠️ Lab A: Nmap Port & Service Scanning
+
+### Step 1: Environment Setup & Local HTTP Server
+
+1. Updated package lists and created the required directory structure:
+   ```bash
+   mkdir -p lab/http-server && cd lab/http-server
+   ```
+   * **Evidence:**  
+     ![Lab A Setup](lab A ss1.png)
+
+2. Created a custom `index.html` file and started a Python HTTP server on port `8000`:
+   ```bash
+   echo "<html><body><h1>Welcome to the Nmap Lab</h1></body></html>" > index.html
+   python3 -m http.server 8000
+   ```
+
+### Step 2: Baseline Port Scan (`nmap -p 8000 localhost`)
+
+Executed a targeted port scan against port `8000` on localhost:
+```bash
+nmap -p 8000 localhost
+```
+* **Evidence:**  
+  ![Nmap Baseline Scan](lab A ss2.png)
+* **Observation:** Initially, port `8000` showed as `closed` because the server command was not actively serving when the scan ran. Once the Python server was bound correctly, the port state shifted to `open`.
+
+### Step 3: Advanced Scan Flag Comparisons (`-sV`, `-v`, `-sT`)
+
+Tested and compared various Nmap features:
+
+1. **Service & Version Detection (`-sV`):**
+   ```bash
+   nmap -sV -p 8000 localhost
+   ```
+   * **Evidence:** ![Nmap Version Scan](lab A ss3.png)
+   * **Analysis:** Probes the open port to extract application banners rather than relying solely on the default port table (`http-alt`).
+
+2. **Verbose Output (`-v`):**
+   ```bash
+   nmap -v -p 8000 localhost
+   ```
+   * **Evidence:** ![Nmap Verbose Scan](lab A ss4.png)
+   * **Analysis:** Displays real-time discovery phases, latency timings, and raw packet send/receive statistics (`Raw packets sent: 1 | Rcvd: 2`).
+
+3. **TCP Connect Scan (`-sT`):**
+   ```bash
+   nmap -sT -p 8000 localhost
+   ```
+   * **Evidence:** ![Nmap TCP Connect Scan](lab A ss5.png)
+   * **Analysis:** Completes the full three-way handshake (`SYN` $\rightarrow$ `SYN/ACK` $\rightarrow$ `ACK`). Does not require root privileges, but is noisier and generates full connection logs on the target system.
+
+---
+
+## 🎯 Lab B: Metasploit SYN Port Scanning
+
+### Step 1: Launch Metasploit & Configure Scanner Module
+
+1. Launched the Metasploit Framework console using root privileges to ensure raw socket permissions (`CAP_NET_RAW`):
+   ```bash
+   sudo msfconsole
+   ```
+   * **Evidence:** ![Metasploit Startup](Lab B ss1.png)
+
+2. Searched for port scanning modules and selected `auxiliary/scanner/portscan/syn`:
+   ```text
+   msf6 > search portscan
+   msf6 > use auxiliary/scanner/portscan/syn
+   ```
+   * **Evidence:** ![Metasploit Module Selection](Lab B ss2.png)
+
+3. Configured options (`RHOSTS`, `PORTS`, `THREADS`, and `INTERFACE lo` for localhost) and executed the scan:
+   ```text
+   msf6 auxiliary(scanner/portscan/syn) > set RHOSTS 127.0.0.1
+   msf6 auxiliary(scanner/portscan/syn) > set PORTS 8000
+   msf6 auxiliary(scanner/portscan/syn) > set THREADS 20
+   msf6 auxiliary(scanner/portscan/syn) > set INTERFACE lo
+   msf6 auxiliary(scanner/portscan/syn) > run
+   ```
+   * **Evidence (Initial Error & Successful Run):**  
+     ![Metasploit Permission Error](Lab B ss3.png)  
+     ![Metasploit Successful Run](image_9e0367.png)
+
+### Step 2: Comparison — Nmap vs. Metasploit Port Scanning
+
+| Criteria | Nmap (`nmap -sS / -sV`) | Metasploit (`auxiliary/scanner/portscan/syn`) |
+| :--- | :--- | :--- |
+| **Port Discovery Result** | `8000/tcp open` | `TCP OPEN 127.0.0.1:8000` |
+| **Service Fingerprinting** | Built-in (`-sV` identifies service and version) | None (reports raw TCP port state only) |
+| **Execution Overhead** | Fast standalone binary with adaptive timing | Heavier startup (requires Ruby framework initialization) |
+| **Workflow Integration** | Ideal for standalone network reconnaissance | Ideal when pivoting or saving discovered hosts directly to the Metasploit database |
+
+---
+
+## 🛡️ Summary & Key Takeaways
+
+* Active port scanning bridges reconnaissance and vulnerability assessment by mapping live endpoints to concrete software services.
+* Privilege requirements: Raw TCP SYN scans (`-sS` and Metasploit `portscan/syn`) require root privileges (`sudo`) to create raw socket descriptors (`CAP_NET_RAW`), whereas TCP Connect scans (`-sT`) can be run as an unprivileged user.
+* Correlating Nmap and Metasploit outputs ensures accurate verification of service availability across different penetration testing tools.
+
+
 ### Task: File Analysis – Scanning Result
 
 ---
